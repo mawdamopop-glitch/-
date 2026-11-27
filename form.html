@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แบบฟอร์มลงทะเบียนนักเรียน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, rgba(75, 13, 22, 0.58) 0%, rgba(124, 28, 38, 0.45) 100%), url('น้ำตาล.jpg') center center / cover no-repeat fixed;
+            color: #986c51;
+            margin: 0;
+            padding: 40px 16px;
+        }
+
+        h1 {
+            max-width: 480px;
+            margin: 0 auto 18px;
+            padding: 18px 24px;
+            background: linear-gradient(135deg, #af8f6f, #986c51);
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 600;
+            border-radius: 14px 14px 0 0;
+            border-bottom: 3px solid #d49b6a;
+            box-sizing: border-box;
+        }
+
+        form {
+            max-width: 480px;
+            margin: -18px auto 0;
+            padding: 24px;
+            background-color: #ffffff;
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 12px 28px rgba(75, 13, 22, 0.14);
+            box-sizing: border-box;
+        }
+
+        label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #986c51;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            color: #986c51;
+            background-color: #fff9fa;
+            border: 1.5px solid #dfb8bc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            background-color: #ffffff;
+            border-color: #7c1c26;
+            box-shadow: 0 0 0 3px rgba(124, 28, 38, 0.14);
+        }
+
+        input[type="radio"] {
+            accent-color: #986c51;
+            transform: scale(1.15);
+            margin-right: 4px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] + label {
+            font-weight: 400;
+            color: #986c51;
+            margin-right: 14px;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button[type="submit"] {
+            background-color: #986c51;
+            color: #ffffff;
+            border: none;
+            margin-right: 8px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #986c51;
+        }
+
+        button[type="reset"] {
+            background-color: #fdf1f2;
+            color: #986c51;
+            border: 1.5px solid #dfb8bc;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #f6dfe2;
+        }
+
+        a.btn-list {
+            display: inline-block;
+            padding: 10px 20px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #af8f6f;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        a.btn-list:hover {
+            background-color: #986c51;
+        }
+    </style>
+</head>
+<body>
+    <h1>แบบฟอร์มลงทะเบียนนักเรียน</h1>
+
+    <form action="result.php" method="post">
+        <label for="fullname">ชื่อ-สกุล:</label><br>
+        <input type="text" id="fullname" name="fullname" required><br><br>
+
+        <label for="student_id">รหัสนักเรียน:</label><br>
+        <input type="text" id="student_id" name="student_id" required><br><br>
+
+        เพศ:
+        <input type="radio" id="male" name="gender" value="ชาย" required>
+        <label for="male">ชาย</label>
+        <input type="radio" id="female" name="gender" value="หญิง">
+        <label for="female">หญิง</label><br><br>
+
+        <label for="level">ระดับชั้น:</label>
+        <select id="level" name="level">
+            <option value="ปวช.1">ปวช.1</option>
+            <option value="ปวช.2">ปวช.2</option>
+            <option value="ปวช.3">ปวช.3</option>
+            <option value="ปวส.1">ปวส.1</option>
+            <option value="ปวส.2">ปวส.2</option>
+        </select><br><br>
+
+        <label for="email">อีเมล:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <button type="submit">ลงทะเบียน</button>
+        <button type="reset">ล้างข้อมูล</button>
+        <a href="list.php" class="btn-list">ดูรายชื่อที่ลงทะเบียน</a>
+    </form>
+</body>
+</html>
